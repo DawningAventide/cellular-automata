@@ -8,8 +8,7 @@ class Environment {
     float tile_size;
     float border_size;
     float line_width;
-    Environment *selfptr;
-
+    
 
     gridSquare* getCell(unsigned int x, unsigned int y) {
         if(x < GRID_WIDTH && y < GRID_HEIGHT) {

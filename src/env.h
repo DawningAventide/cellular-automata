@@ -17,5 +17,6 @@ public:
     gridSquare* getCell(unsigned int x, unsigned int y);
 
     void addCell(unsigned int x, unsigned int y, gridSquare cell) ;
+    void linkCells();
 
 };

@@ -15,8 +15,22 @@ class gridSquare {
 
     int addNeighbor(gridSquare* cell) {
         neighbors.push_back(cell);
-        return 0;
-    }
+        return neighbors.size();
+    };
 
+    int countNeighbors(squareState state) {
+        int i = 0;
+        for(gridSquare* neighbor : neighbors) {
+            if(neighbor->getState() == state) {
+                i++;
+            }
+        }
+        return i;
+    };
+
+
+    squareState getState() {
+        return state;
+    };
 
 };
