@@ -8,15 +8,12 @@ class gridSquare {
     sf::RectangleShape shape;
     squareState state;
     float capacity;
-    //Environment &Parent;
+    Environment* Parent;
 
 
     std::vector<gridSquare*> neighbors = std::vector<gridSquare*>({});
     
 
-    gridSquare() {
-        return;
-    };
     
     
 
