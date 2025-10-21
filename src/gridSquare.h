@@ -12,20 +12,15 @@ enum squareState {
 
 
 
-class Environment;
-
 class gridSquare {
 
 public:
-    Environment* Parent;
     int log_pos[2];
     sf::RectangleShape shape;
     squareState state;
     float capacity;
 public:
     gridSquare() {};
-    gridSquare(Environment* env) : Parent(env) {};
-
 
     std::vector<gridSquare*> &getNeighbors();
     int addNeighbor(gridSquare* cell);
@@ -35,11 +30,10 @@ public:
 
 
 private:
-    std::vector<gridSquare*> neighbors;
-
-
-
-
-
-
+    std::vector<gridSquare*> neighbors = std::vector<gridSquare*>({});
+   
 };
+
+
+
+
