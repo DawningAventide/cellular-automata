@@ -15,9 +15,11 @@ enum squareState {
 
 class gridSquare {
 public:
-    std::array<gridSquare, 4> &getNeighbors();
     int addNeighbor(gridSquare* cell);
+    int countNeighbors(squareState state);
+    squareState getState();
 public:
+    std::vector<gridSquare*> neighbors;
     int log_pos[2];
     sf::RectangleShape shape;
     squareState state;

@@ -48,6 +48,28 @@ void buildGrid(xoshiro256ss g, gridType &grid, float size, float border, float l
         }
     }
     
+    for (int x = 0; x < GRID_WIDTH; x++) {
+        for (int y = 0; y < GRID_HEIGHT; y++) {
+            gridSquare* current_cell = &grid[x][y];
+            if (y > 0) {
+                gridSquare* north_neighbor = &grid[x][y-1];
+                current_cell->addNeighbor(north_neighbor);
+            }
+            if (y < (GRID_HEIGHT - 1)) {
+                gridSquare* south_neighbor = &grid[x][y+1];
+                current_cell->addNeighbor(south_neighbor);
+            }
+            if (x > 0) {
+                gridSquare* west_neighbor = &grid[x-1][y];
+                current_cell->addNeighbor(west_neighbor);
+            }
+            if(x < GRID_WIDTH - 1) {
+                gridSquare* east_neighbor = &grid[x+1][y];
+                current_cell->addNeighbor(east_neighbor);
+            }
+        }
+    }
+
     return;
 }
 
@@ -71,9 +93,10 @@ void updateGrid(gridType &grid, xoshiro256ss g) {
 
 int main()
 {
-
+    std::cout << "got here\n";
 
     auto window = sf::RenderWindow(sf::VideoMode({1920u, 1080u}), "Gridworld");
+    std::cout << "one\n";
     window.setFramerateLimit(144);
     srand(time(0));
     xoshiro256ss g(rand());
